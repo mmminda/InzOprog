@@ -1,0 +1,1 @@
+# Pakiet warstwy modelu aplikacji Śnieżka SkiPass

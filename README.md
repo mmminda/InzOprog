@@ -41,7 +41,7 @@ Sieć stacji narciarskich „Śnieżka” zmaga się z problemem długich koleje
 
 ---
 
-## 6. Instrukcja uruchomienia lokalnego i inicjalizacji bazy (v1)
+## 6. Instrukcja uruchomienia lokalnego, inicjalizacji bazy i testów (v1.0)
 
 Wymagany zainstalowany **Python 3** (zalecana wersja 3.10+). Otwórz terminal w głównym katalogu projektu i wykonaj polecenia odpowiednie dla swojego systemu operacyjnego:
 
@@ -50,6 +50,7 @@ Wymagany zainstalowany **Python 3** (zalecana wersja 3.10+). Otwórz terminal w 
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m flask --app app init-db
+.\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m flask --app app run
 ```
 
@@ -58,26 +59,31 @@ py -3 -m venv .venv
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m flask --app app init-db
+.venv/bin/python -m pytest -q
 .venv/bin/python -m flask --app app run
 ```
 
-Po uruchomieniu serwera otwórz w przeglądarce adres: **`http://127.0.0.1:5000`**.  
+Po uruchomieniu serwera otwórz w przeglądarce adres: **`[http://127.0.0.1:5000](http://127.0.0.1:5000)`**.  
 Zatrzymanie serwera następuje po wciśnięciu skrótu `Ctrl+C` w terminalu. Dane zapisywane są trwale w lokalnym pliku bazy `sniezka.db`.
 
 ---
 
 ## 7. Organizacja współpracy
 * **Podział zadań:**
-  * **Michał:** Konfiguracja repozytorium GitHub, projekt struktury bazy danych SQLite, implementacja backendu (`app.py`) i widoków (`templates/layout.html`).
-  * **Radomił:** Konfiguracja przestrzeni w LaboChat.com, opracowanie Road Map v1, dokumentacja technologii (`docs/technologie.md`), promptów (`docs/prompty-v1.md`) oraz wykonanie testów akceptacyjnych (`docs/testy-v1.md`).
+  * **Michał:** Konfiguracja repozytorium GitHub, projekt struktury bazy danych SQLite, implementacja backendu (`app.py`, `db.py`, `models/karnet.py`), testów jednostkowych (`tests/test_karnet.py`) oraz widoków (`templates/layout.html`).
+  * **Radomił:** Konfiguracja przestrzeni w LaboChat.com, opracowanie Road Map v1, dokumentacja technologii (`docs/technologie.md`), promptów (`docs/prompty-v1.md`), architektury MVC (`docs/architektura-mvc.md`), przepływów (`docs/przeplywy.md`), decyzji (`docs/decyzje/001-regula-kolizji-karnetu.md`) oraz wykonanie testów akceptacyjnych.
 * **Sposób kontaktu:** Bieżąca komunikacja przez komunikator oraz wpisy w przestrzeni projektu na LaboChat.com.
 * **Zasada zapisywania ustaleń:** Decyzje projektowe i postępy są odnotowywane w LaboChat.com, a kod oraz dokumentacja są aktualizowane w repozytorium GitHub.
 
 ---
 
 ## 8. Odnośniki do dokumentacji
-* **Repozytorium GitHub:** https://github.com/mmminda/InzOprog
-* **Przestrzeń projektu w LaboChat.com:** https://pakmin.labochat.com/
+* **Repozytorium GitHub:** [https://github.com/mmminda/InzOprog](https://github.com/mmminda/InzOprog)
+* **Przestrzeń projektu w LaboChat.com:** [https://pakmin.labochat.com/](https://pakmin.labochat.com/)
+* **Architektura MVC:** [Architektura MVC](docs/architektura-mvc.md)
+* **Przepływy funkcji i wyniki sprawdzenia:** [Przepływy funkcji](docs/przeplywy.md)
+* **Rejestr decyzji architektonicznych (ADR):** [001 – Reguła kolizji karnetu](docs/decyzje/001-regula-kolizji-karnetu.md)
+* **Instrukcje dla agentów kodowania:** [AGENTS.md](AGENTS.md)
 * **Road Map projektu (v1):** [docs/roadmap-v1.md](docs/roadmap-v1.md)
 * **Opis wybranych technologii:** [docs/technologie.md](docs/technologie.md)
 * **Katalog promptów i decyzji AI:** [docs/prompty-v1.md](docs/prompty-v1.md)
