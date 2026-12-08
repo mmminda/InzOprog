@@ -26,11 +26,13 @@ Sieć stacji narciarskich „Śnieżka” zmaga się z problemem długich koleje
 
 | ID | Funkcjonalność | Zakres |
 | :--- | :--- | :--- |
-| **F01** | Użytkownik może przeglądać listę dostępnych karnetów wraz z ich aktualną ceną. | **MVP (Zrealizowane w v1)** |
-| **F02** | Użytkownik może zarezerwować/kupić wybrany karnet na wskazany dzień (wygenerowanie karnetu ze statusem „Aktywny”). | **MVP (Zrealizowane w v1)** |
-| **F03** | Użytkownik może przeglądać swoje zakupione karnety oraz anulować wybrany aktywny karnet. | **MVP (Zrealizowane w v1)** |
+| **F01** | Użytkownik może przeglądać listę dostępnych karnetów wraz z ich aktualną ceną. | **MVP (Zrealizowane w v1.0)** |
+| **F02** | Użytkownik może zarezerwować/kupić wybrany karnet na wskazany dzień (wygenerowanie karnetu ze statusem „Aktywny”). | **MVP (Zrealizowane w v1.0)** |
+| **F03** | Użytkownik może przeglądać swoje zakupione karnety oraz anulować wybrany aktywny karnet. | **MVP (Zrealizowane w v1.0)** |
 | **F04** | Użytkownik może zarezerwować usługę dodatkową (wypożyczenie sprzętu lub lekcję z instruktorem). | Rozszerzenie (v2) |
 | **F05** | Administrator może dodawać nowe pozycje do oferty i edytować ceny karnetów. | Rozszerzenie (v2) |
+| **F06** | Użytkownik może filtrować listę „Moje karnety” według statusu (`Wszystkie`, `Aktywny`, `Anulowany`). | **Planowane (v1.1 – Lab 06)** |
+| **F07** | Użytkownik może zapisać i edytować krótką notatkę identyfikacyjną (do 60 znaków) przy wybranym karnecie. | **Planowane (v1.1 – Lab 06)** |
 
 ---
 
@@ -63,15 +65,15 @@ python3 -m venv .venv
 .venv/bin/python -m flask --app app run
 ```
 
-Po uruchomieniu serwera otwórz w przeglądarce adres: **`[http://127.0.0.1:5000](http://127.0.0.1:5000)`**.  
+Po uruchomieniu serwera otwórz w przeglądarce adres: **`http://127.0.0.1:5000`**.  
 Zatrzymanie serwera następuje po wciśnięciu skrótu `Ctrl+C` w terminalu. Dane zapisywane są trwale w lokalnym pliku bazy `sniezka.db`.
 
 ---
 
 ## 7. Organizacja współpracy
 * **Podział zadań:**
-  * **Michał:** Konfiguracja repozytorium GitHub, projekt struktury bazy danych SQLite, implementacja backendu (`app.py`, `db.py`, `models/karnet.py`), testów jednostkowych (`tests/test_karnet.py`) oraz widoków (`templates/layout.html`).
-  * **Radomił:** Konfiguracja przestrzeni w LaboChat.com, opracowanie Road Map v1, dokumentacja technologii (`docs/technologie.md`), promptów (`docs/prompty-v1.md`), architektury MVC (`docs/architektura-mvc.md`), przepływów (`docs/przeplywy.md`), decyzji (`docs/decyzje/001-regula-kolizji-karnetu.md`) oraz wykonanie testów akceptacyjnych.
+  * **Michał:** Konfiguracja repozytorium GitHub, projekt struktury bazy danych SQLite, implementacja backendu (`app.py`, `db.py`, `models/karnet.py`), testów jednostkowych (`tests/test_karnet.py`), widoków (`templates/layout.html`) oraz specyfikacja funkcji `F06` w planie wersji 1.1.
+  * **Radomił:** Konfiguracja przestrzeni w LaboChat.com, opracowanie Road Map v1, dokumentacja technologii (`docs/technologie.md`), promptów (`docs/prompty-v1.md`), architektury MVC (`docs/architektura-mvc.md`), przepływów (`docs/przeplywy.md`), decyzji (`docs/decyzje/001-regula-kolizji-karnetu.md`), specyfikacja funkcji `F07` oraz wykonanie testów akceptacyjnych.
 * **Sposób kontaktu:** Bieżąca komunikacja przez komunikator oraz wpisy w przestrzeni projektu na LaboChat.com.
 * **Zasada zapisywania ustaleń:** Decyzje projektowe i postępy są odnotowywane w LaboChat.com, a kod oraz dokumentacja są aktualizowane w repozytorium GitHub.
 
@@ -80,6 +82,7 @@ Zatrzymanie serwera następuje po wciśnięciu skrótu `Ctrl+C` w terminalu. Dan
 ## 8. Odnośniki do dokumentacji
 * **Repozytorium GitHub:** [https://github.com/mmminda/InzOprog](https://github.com/mmminda/InzOprog)
 * **Przestrzeń projektu w LaboChat.com:** [https://pakmin.labochat.com/](https://pakmin.labochat.com/)
+* **Wymagania wersji 1.1 (Lab 06):** [Wymagania wersji 1.1](docs/wymagania-v1.1.md)
 * **Architektura MVC:** [Architektura MVC](docs/architektura-mvc.md)
 * **Przepływy funkcji i wyniki sprawdzenia:** [Przepływy funkcji](docs/przeplywy.md)
 * **Rejestr decyzji architektonicznych (ADR):** [001 – Reguła kolizji karnetu](docs/decyzje/001-regula-kolizji-karnetu.md)
